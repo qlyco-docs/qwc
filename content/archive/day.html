@@ -1,0 +1,8 @@
+<!--{"layout": "lists/archive.html", "title": "Day", "paginate": {"from": "%dayentries%"}}-->
+<h1>{{ .Group.Name }}</h1>
+<ul class="entries">
+{{- range .Paginator.Items }}
+{{ template "entry" . }}
+{{- end }}
+</ul>
+{{ template "pager" . }}

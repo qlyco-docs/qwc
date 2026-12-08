@@ -1,0 +1,23 @@
+{{- define "docs-pager" -}}
+{{- $collections := use "std/collections" -}}
+{{- $url := use "std/url" -}}
+{{- $previous := "" -}}
+{{- $next := "" -}}
+{{- $found := false -}}
+{{- range $collections.List "docs" 0 -}}
+{{- if $found -}}
+{{- if not $next }}{{ $next = . }}{{ end -}}
+{{- else if eq .URL $.URL -}}
+{{- $found = true -}}
+{{- else -}}
+{{- $previous = . -}}
+{{- end -}}
+{{- end -}}
+{{- if $found }}
+<hr>
+<nav class="doc-nav" aria-label="Previous and next">
+{{ with $previous }}<a href="{{ $url.Relative .URL }}" rel="prev">Previous: {{ index .Metadata "title" }}</a>{{ else }}<span></span>{{ end }}
+{{ with $next }}<a href="{{ $url.Relative .URL }}" rel="next">Next: {{ index .Metadata "title" }}</a>{{ end }}
+</nav>
+{{- end }}
+{{- end -}}

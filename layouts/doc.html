@@ -1,0 +1,9 @@
+<!--{"layout": "base.html"}-->
+{{- $url := use "std/url" -}}
+<p class="meta"><a href="{{ $url.Relative "/docs/" }}">Docs</a></p>
+<article>
+<h1>{{ index .Metadata "title" }}</h1>
+{{ template "content" . }}
+{{ template "taxonomies" . }}
+</article>
+{{ template "docs-pager" . }}

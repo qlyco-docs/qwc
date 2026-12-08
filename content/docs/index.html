@@ -1,0 +1,11 @@
+<!--{"layout": "base.html", "title": "Docs", "description": "The qwc documentation. Every guide and reference page, in reading order."}-->
+{{- $collections := use "std/collections" -}}
+{{- $url := use "std/url" -}}
+<h1>Docs</h1>
+<p>These pages explain how to build a site with qwc. They are in reading order, so start at the top if qwc is new to you.</p>
+<ol>
+{{- range $collections.List "docs" 0 }}
+<li><a href="{{ $url.Relative .URL }}">{{ index .Metadata "title" }}</a><br>{{ index .Metadata "description" }}</li>
+{{- end }}
+</ol>
+<p class="muted">This list is made by the page itself, with <code>List "docs"</code>. Each doc is a page in <code>content/docs</code>, ordered by its <code>sort_key</code>.</p>

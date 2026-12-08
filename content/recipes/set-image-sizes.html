@@ -1,0 +1,22 @@
+<!--{"layout": "recipe.html", "title": "Give every image its size", "description": "Read the width and height of an image with std/image, so the page does not jump while it loads.", "date": "2026-12-04", "tags": ["plugins", "static-files"]}-->
+{{- $collections := use "std/collections" -}}
+{{- $url := use "std/url" -}}
+{{- $image := use "std/image" -}}
+<p>An <code>&lt;img&gt;</code> with a <code>width</code> and a <code>height</code> keeps its space while it loads, so the text around it never jumps.
+Writing the sizes by hand is easy to get wrong, so let <code>std/image</code> read them from the file:</p>
+<pre><code>{{"{{"}} $image := use "std/image" }}
+{{"{{"}} range (use "std/collections").List "%static%/*.png" }}
+{{"{{"}} $size := $image.Resolution .URL }}
+&lt;img src="{{"{{"}} (use "std/url").Relative .URL }}" width="{{"{{"}} $size.Width }}" height="{{"{{"}} $size.Height }}" alt=""&gt;
+{{"{{"}} end }}</code></pre>
+<p>Pass <code>.URL</code> to <code>Resolution</code> before it goes through <code>std/url</code>. The plugin looks for the file in <code>static/</code>, and the path with the site folder in front would not be found there.</p>
+<p>Here it is on the icons of this site. Each size below is read from the file while the site is built:</p>
+<ul class="icons">
+{{- range $collections.List "%static%/*.png" }}
+{{- $size := $image.Resolution .URL }}
+<li><img src="{{ $url.Relative .URL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="">
+<code>{{ slice .URL 1 }}</code><br><span class="muted">{{ $size.Width }} by {{ $size.Height }} pixels</span></li>
+{{- end }}
+</ul>
+<p>The pattern ends in <code>*.png</code>, so <code>favicon.ico</code> is left out. ICO files are not one of the formats <code>std/image</code> reads, and an unsupported file stops the build.</p>
+<p>See <a href="{{ $url.Relative "/docs/plugins.html#image" }}">std/image</a>.</p>

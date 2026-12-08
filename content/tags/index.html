@@ -1,0 +1,10 @@
+<!--{"layout": "base.html", "title": "Topics", "description": "Every topic of the docs and the recipes.", "paginate": {"from": "%tags%", "page_size": 30}}-->
+{{- $url := use "std/url" -}}
+<h1>Topics</h1>
+<p>Each topic lists the docs and the recipes about it. Docs come first, in reading order, then recipes, newest first.</p>
+<ul class="entries">
+{{- range .Paginator.Items }}
+<li><a href="{{ $url.Relative .URL }}">{{ template "tag-name" (index .Metadata "name") }}</a> <span class="muted">({{ index .Metadata "count" }})</span></li>
+{{- end }}
+</ul>
+{{ template "pager" . }}

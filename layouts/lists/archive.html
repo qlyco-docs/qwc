@@ -1,0 +1,12 @@
+<!--{"layout": "base.html"}-->
+{{- $url := use "std/url" -}}
+{{- $archive := use "std/archive" -}}
+<nav class="meta" aria-label="Archive">
+<a href="{{ $url.Relative "/archive/" }}">Archive</a>
+{{- with .Group }}
+{{- if .Year }} / <a href="{{ $url.Relative ($archive.YearURL .Date) }}">{{ .Year }}</a>{{ end }}
+{{- if .Month }} / <a href="{{ $url.Relative ($archive.MonthURL .Date) }}">{{ printf "%02d" .Month }}</a>{{ end }}
+{{- if .Day }} / <a href="{{ $url.Relative ($archive.DayURL .Date) }}">{{ printf "%02d" .Day }}</a>{{ end }}
+{{- end }}
+</nav>
+{{ template "content" . }}

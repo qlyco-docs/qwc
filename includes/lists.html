@@ -1,0 +1,33 @@
+
+{{- define "entry" -}}
+{{- $url := use "std/url" -}}
+<li><a href="{{ $url.Relative .URL }}">{{ index .Metadata "title" }}</a>
+{{- with index .Metadata "date" }} <span class="muted">{{ slice . 0 10 }}</span>{{ end }}
+{{- with index .Metadata "description" }}<br>{{ . }}{{ end }}</li>
+{{- end -}}
+
+{{- define "pager" -}}
+{{- $url := use "std/url" -}}
+{{- with .Paginator }}{{ if gt .TotalPages 1 }}
+<nav class="pager" aria-label="Pages">
+<span>{{ if .PreviousPageURL }}<a href="{{ $url.Relative .FirstPageURL }}">First</a> <a href="{{ $url.Relative .PreviousPageURL }}" rel="prev">Previous</a>{{ end }}</span>
+<span>Page
+{{- range .Pages 1 }}
+{{ if .Current }}<strong aria-current="page">{{ .Number }}</strong>{{ else }}<a href="{{ $url.Relative .URL }}">{{ .Number }}</a>{{ end }}
+{{- end }} of {{ .TotalPages }}</span>
+<span>{{ if .NextPageURL }}<a href="{{ $url.Relative .NextPageURL }}" rel="next">Next</a> <a href="{{ $url.Relative .LastPageURL }}">Last</a>{{ end }}</span>
+</nav>
+{{- end }}{{ end }}
+{{- end -}}
+
+{{- define "pager-all" -}}
+{{- $url := use "std/url" -}}
+{{- with .Paginator }}{{ if gt .TotalPages 1 }}
+<nav class="pager" aria-label="Pages">
+<span>{{ len .PageURLs }} pages:
+{{- range .Pages .TotalPages }}
+{{ if .Current }}<strong aria-current="page">{{ .Number }}</strong>{{ else }}<a href="{{ $url.Relative .URL }}">{{ .Number }}</a>{{ end }}
+{{- end }}</span>
+</nav>
+{{- end }}{{ end }}
+{{- end -}}

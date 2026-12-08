@@ -1,0 +1,11 @@
+<!--{"layout": "base.html", "title": "Topic", "paginate": {"from": "%tagentries%", "page_size": 5, "collection_size": 0}}-->
+{{- $url := use "std/url" -}}
+<p class="meta"><a href="{{ $url.Relative "/tags/" }}">Topics</a></p>
+<h1>{{ template "tag-name" .Group.Name }}</h1>
+<p>{{ .Group.Count }} pages about this topic.</p>
+<ul class="entries">
+{{- range .Paginator.Items }}
+{{ template "entry" . }}
+{{- end }}
+</ul>
+{{ template "pager-all" . }}

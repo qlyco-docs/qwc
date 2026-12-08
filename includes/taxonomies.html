@@ -1,0 +1,31 @@
+{{- define "taxonomies" -}}
+{{- $url := use "std/url" -}}
+{{- $taxonomy := use "std/taxonomy" -}}
+{{- $archive := use "std/archive" -}}
+{{- with index .Metadata "tags" }}
+<p class="meta">Topics:
+{{- range $tag := . }}
+{{- with $taxonomy.TermURL $tag }} <a href="{{ $url.Relative . }}">{{ template "tag-name" $tag }}</a>{{ end }}
+{{- end }}</p>
+{{- end }}
+{{- with index .Metadata "date" }}
+{{- $yearURL := $archive.YearURL . }}
+{{- $monthURL := $archive.MonthURL . }}
+{{- if and $yearURL $monthURL }}
+<p class="meta">Archive: <a href="{{ $url.Relative $yearURL }}">{{ slice . 0 4 }}</a> / <a href="{{ $url.Relative $monthURL }}">{{ slice . 5 7 }}</a></p>
+{{- end }}
+{{- end }}
+{{- end -}}
+
+{{- define "tag-name" -}}
+{{- $strings := use "std/strings" -}}
+{{- $strings.ToTitleCase ($strings.ReplaceAll . "-" " ") -}}
+{{- end -}}
+
+{{- define "recipe-date" -}}
+{{- $url := use "std/url" -}}
+{{- $archive := use "std/archive" -}}
+{{- with index .Metadata "date" }}
+<p class="meta">Written on <a href="{{ $url.Relative ($archive.DayURL .) }}">{{ slice . 0 10 }}</a></p>
+{{- end }}
+{{- end -}}

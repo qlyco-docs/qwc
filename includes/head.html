@@ -1,0 +1,23 @@
+{{- $url := use "std/url" -}}
+{{- $site := (use "std/data").Read "site.json" -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2196f3">
+{{ with index .Metadata "title" }}<title>{{ . }}{{ with $.Group }}: {{ .Name }}{{ end }}{{ with $.Paginator }}{{ if gt .PageNumber 1 }}, page {{ .PageNumber }}{{ end }}{{ end }} | {{ $site.title }}</title>{{ else }}<title>{{ $site.title }}: {{ $site.tagline }}</title>{{ end }}
+<meta name="description" content="{{ with index .Metadata "description" }}{{ . }}{{ else }}{{ $site.description }}{{ end }}">
+<link rel="canonical" href="{{ $url.Absolute .URL }}">
+<link rel="icon" href="{{ $url.Relative "/favicon.ico" }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ $url.Relative "/apple-touch-icon.png" }}">
+<link rel="manifest" href="{{ $url.Relative "/site.webmanifest" }}">
+<link rel="stylesheet" href="{{ $url.Relative "/style.css" }}">
+<script>
+  try {
+    const theme = sessionStorage.getItem("theme")
+
+    if (theme) {
+      document.documentElement.dataset.theme = theme
+    }
+  } catch {
+  }
+</script>

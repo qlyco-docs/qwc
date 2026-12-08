@@ -1,0 +1,7 @@
+{{- $url := use "std/url" -}}
+{{- $site := (use "std/data").Read "site.json" -}}
+<footer class="site-footer">
+<hr>
+<p class="footer-line"><span>This site is powered by qwc.</span> <span><a href="{{ $url.Relative "/recipes/how-this-site-is-built.html" }}">How this site is built</a> <a href="{{ $url.Relative "/sitemap.xml" }}">Sitemap</a> <a href="{{ $site.repo }}" target="_blank" rel="noopener">Source</a></span></p>
+<p>&copy; 2026 QLYCO</p>
+</footer>

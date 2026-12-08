@@ -1,0 +1,8 @@
+<!--{"layout": "lists/archive.html", "title": "Months", "paginate": {"from": "%monthsbyyear%", "page_size": 12}}-->
+{{- $url := use "std/url" -}}
+<h1>Months of {{ .Group.Name }}</h1>
+<ul>
+{{- range .Paginator.Items.Reverse }}
+<li><a href="{{ $url.Relative .URL }}">{{ index .Metadata "name" }}</a> <span class="muted">({{ index .Metadata "count" }})</span></li>
+{{- end }}
+</ul>

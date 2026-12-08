@@ -1,0 +1,6 @@
+<!--{"layout": "base.html"}-->
+<article class="article">
+<h1>{{ index .Metadata "title" }}</h1>
+{{ template "content" . }}
+{{ template "taxonomies" . }}
+</article>

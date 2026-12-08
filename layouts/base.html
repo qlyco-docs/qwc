@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{ template "includes/head.html" . }}
+{{ block "head-extra" . }}{{ end }}
+</head>
+<body>
+{{ template "includes/header.html" . }}
+<main id="main">
+{{ template "content" . }}
+</main>
+{{ template "includes/footer.html" . }}
+{{ template "page-scripts" }}
+</body>
+</html>

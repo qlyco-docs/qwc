@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{{- $collections := use "std/collections" -}}
+{{- $url := use "std/url" }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ $url.Absolute "/" | html }}</loc></url>
+{{- range $collections.List "**/" 0 }}
+<url><loc>{{ $url.Absolute .URL | html }}</loc></url>
+{{- end }}
+{{- range $collections.List "**" 0 }}{{ if ne .URL "/404.html" }}
+<url><loc>{{ $url.Absolute .URL | html }}</loc></url>
+{{- end }}{{ end }}
+{{- range $collections.List "%tags%" 0 }}
+<url><loc>{{ $url.Absolute .URL | html }}</loc></url>
+{{- end }}
+{{- range $collections.List "%years%" 0 }}
+<url><loc>{{ $url.Absolute .URL | html }}</loc></url>
+{{- end }}
+{{- range $collections.List "%months%" 0 }}
+<url><loc>{{ $url.Absolute .URL | html }}</loc></url>
+{{- end }}
+{{- range $collections.List "%days%" 0 }}
+<url><loc>{{ $url.Absolute .URL | html }}</loc></url>
+{{- end }}
+{{- range $key, $group := $collections.List "%monthsbyyear%" 0 }}
+<url><loc>{{ $url.Absolute $group.URL | html }}</loc></url>
+{{- end }}
+{{- range $key, $group := $collections.List "%daysbymonth%" 0 }}
+<url><loc>{{ $url.Absolute $group.URL | html }}</loc></url>
+{{- end }}
+</urlset>

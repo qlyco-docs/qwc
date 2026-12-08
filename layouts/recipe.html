@@ -1,0 +1,6 @@
+<!--{"layout": "article.html"}-->
+{{- define "head-extra" }}{{ with index .Metadata "date" }}<meta property="article:published_time" content="{{ . }}">{{ end }}{{ end -}}
+{{ template "recipe-date" . }}
+{{ template "content" . }}
+<hr>
+<p><a href="{{ (use "std/url").Relative "/recipes/" }}">All recipes</a></p>

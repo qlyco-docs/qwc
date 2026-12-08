@@ -1,0 +1,147 @@
+{{- define "theme-toggle" -}}
+<theme-toggle><button type="button" aria-pressed="false">Dark mode</button></theme-toggle>
+<script type="module">
+  const storageKey = "theme"
+  const darkQuery = matchMedia("(prefers-color-scheme: dark)")
+  const root = document.documentElement
+
+  const systemTheme = () => darkQuery.matches ? "dark" : "light"
+  const currentTheme = () => root.dataset.theme || systemTheme()
+
+  function saveTheme(theme) {
+    try {
+      if (theme) {
+        sessionStorage.setItem(storageKey, theme)
+      } else {
+        sessionStorage.removeItem(storageKey)
+      }
+    } catch {
+    }
+  }
+
+  class ThemeToggle extends HTMLElement {
+    connectedCallback() {
+      this.button = this.querySelector("button")
+      this.button.addEventListener("click", () => this.toggle())
+      darkQuery.addEventListener("change", () => this.update())
+      this.update()
+    }
+
+    toggle() {
+      const next = currentTheme() === "dark" ? "light" : "dark"
+
+      if (next === systemTheme()) {
+        delete root.dataset.theme
+        saveTheme(null)
+      } else {
+        root.dataset.theme = next
+        saveTheme(next)
+      }
+
+      this.update()
+    }
+
+    update() {
+      this.button.setAttribute("aria-pressed", String(currentTheme() === "dark"))
+    }
+  }
+
+  customElements.define("theme-toggle", ThemeToggle)
+</script>
+{{- end -}}
+
+{{- define "page-scripts" -}}
+<script type="module">
+  const resetDelay = 2000
+
+  class CopyCode extends HTMLElement {
+    connectedCallback() {
+      if (this.button) {
+        return
+      }
+
+      this.button = document.createElement("button")
+      this.button.type = "button"
+      this.button.textContent = "Copy"
+      this.button.addEventListener("click", () => this.copy())
+
+      this.status = document.createElement("span")
+      this.status.className = "visually-hidden"
+      this.status.setAttribute("aria-live", "polite")
+
+      const pre = this.closest("pre")
+      const block = document.createElement("div")
+
+      block.className = "code-block"
+      pre.before(block)
+      block.append(pre, this.button, this.status)
+    }
+
+    async copy() {
+      const code = this.closest("pre").querySelector("code")
+
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        this.show("Copied")
+      } catch {
+        this.show("Copy failed")
+      }
+    }
+
+    show(label) {
+      this.button.textContent = label
+      this.status.textContent = label
+      clearTimeout(this.timer)
+
+      this.timer = setTimeout(() => {
+        this.button.textContent = "Copy"
+        this.status.textContent = ""
+      }, resetDelay)
+    }
+  }
+
+  customElements.define("copy-code", CopyCode)
+
+  for (const pre of document.querySelectorAll("main pre")) {
+    if (pre.querySelector("code")) {
+      pre.append(document.createElement("copy-code"))
+    }
+  }
+</script>
+<script type="module">
+  const usedIds = new Set([...document.querySelectorAll("[id]")].map((element) => element.id))
+
+  function headingId(text) {
+    const base = text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section"
+    let id = base
+    let count = 2
+
+    while (usedIds.has(id)) {
+      id = `${base}-${count}`
+      count++
+    }
+
+    usedIds.add(id)
+    return id
+  }
+
+  for (const heading of document.querySelectorAll("main :is(h2, h3)")) {
+    if (!heading.id) {
+      heading.id = headingId(heading.textContent)
+    }
+
+    const anchor = document.createElement("a")
+
+    anchor.className = "heading-anchor"
+    anchor.href = `#${heading.id}`
+    anchor.textContent = "#"
+    anchor.setAttribute("aria-label", `Link to this section: ${heading.textContent}`)
+    heading.append(anchor)
+  }
+</script>
+<script type="module">
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register({{ (use "std/url").Relative "/sw.js" }})
+  }
+</script>
+{{- end -}}

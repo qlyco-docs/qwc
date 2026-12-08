@@ -1,0 +1,6 @@
+{
+	"title": "qwc",
+	"tagline": "a small static site generator",
+	"description": "qwc is a small static site generator written in Go. It turns markdown and HTML into a plain static site, with layouts, includes, collections, pagination, tags and plugins.",
+	"repo": "https://github.com/qlyco/qwc"
+}

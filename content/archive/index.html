@@ -1,0 +1,14 @@
+<!--{"layout": "lists/archive.html", "title": "Archive", "description": "Every recipe by year, month and day."}-->
+{{- $collections := use "std/collections" -}}
+{{- $url := use "std/url" -}}
+{{- $archive := use "std/archive" -}}
+<h1>Archive</h1>
+<p>Recipes from {{ $collections.Total "%years%" }} years, {{ $collections.Total "%months%" }} months and {{ $collections.Total "%days%" }} days.</p>
+{{- range $key, $year := $collections.List "%monthsbyyear%" }}
+<h2><a href="{{ $url.Relative ($archive.YearURL $year.Date) }}">{{ $year.Name }}</a></h2>
+<ul>
+{{- range $year.Entries }}
+<li><a href="{{ $url.Relative .URL }}">{{ index .Metadata "name" }}</a> <span class="muted">({{ index .Metadata "count" }})</span></li>
+{{- end }}
+</ul>
+{{- end }}

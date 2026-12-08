@@ -1,0 +1,9 @@
+{
+	"url": "https://qlyco-docs.github.io/qwc/",
+	"page_size": 5,
+	"collection_size": 320,
+	"markdown": {
+		"heading_ids": true,
+		"smart_typography": false
+	}
+}

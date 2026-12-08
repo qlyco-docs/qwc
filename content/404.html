@@ -1,0 +1,5 @@
+<!--{"layout": "base.html", "title": "Page not found"}-->
+{{- $url := use "std/url" -}}
+<h1>Page not found</h1>
+<p>There is no page at this address. It may have moved, or the link may have a typo.</p>
+<p>Go to the <a href="{{ $url.Relative "/" }}">home page</a> or the <a href="{{ $url.Relative "/docs/" }}">list of docs</a>.</p>

@@ -1,0 +1,17 @@
+<!--{"layout": "recipe.html", "title": "List the files in the static folder", "description": "Make a list of downloads from the files in a static folder.", "date": "2026-11-16", "tags": ["collections", "static-files"]}-->
+{{- $url := use "std/url" -}}
+<p>Files in <code>static/</code> are copied as they are. A pattern that starts with <code>%static%</code> lists them, so a page can link to every file in a folder without a list kept by hand.</p>
+<p>This page lists the files in <code>static/examples/</code>:</p>
+<pre><code>&lt;ul&gt;
+{{"{{"}} range (use "std/collections").List "%static%/examples" }}
+&lt;li&gt;&lt;a href="{{"{{"}} (use "std/url").Relative .URL }}" download&gt;{{"{{"}} .URL }}&lt;/a&gt;&lt;/li&gt;
+{{"{{"}} end }}
+&lt;/ul&gt;</code></pre>
+<p>Here is the result. These are the files of a small starter site:</p>
+<ul>
+{{- range (use "std/collections").List "%static%/examples" }}
+<li><a href="{{ $url.Relative .URL }}" download>{{ .URL }}</a></li>
+{{- end }}
+</ul>
+<p>Each item has only its <code>.URL</code>, which is where the file is served. Static files are not pages, so they have no front matter, and the list holds every type of file, sorted by address.</p>
+<p>See <a href="{{ $url.Relative "/docs/collections.html" }}">collections</a>.</p>

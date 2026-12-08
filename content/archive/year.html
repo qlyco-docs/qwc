@@ -1,0 +1,10 @@
+<!--{"layout": "lists/archive.html", "title": "Year", "paginate": {"from": "%yearentries%"}}-->
+{{- $url := use "std/url" -}}
+<h1>{{ .Group.Name }}</h1>
+<p>{{ .Group.Count }} recipes. See them <a href="{{ $url.Relative (printf "%smonths/" .Group.URL) }}">by month</a>.</p>
+<ul class="entries">
+{{- range .Paginator.Items }}
+{{ template "entry" . }}
+{{- end }}
+</ul>
+{{ template "pager" . }}

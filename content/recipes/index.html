@@ -1,0 +1,11 @@
+<!--{"layout": "base.html", "title": "Recipes", "description": "Short how-tos for common jobs with qwc, newest first.", "paginate": {"from": "recipes", "page_size": 4, "collection_size": 0}}-->
+{{- $url := use "std/url" -}}
+<h1>Recipes</h1>
+<p>Short how-tos for common jobs, newest first. The <a href="{{ $url.Relative "/docs/" }}">docs</a> explain each feature in full.</p>
+<ul class="entries">
+{{- range .Paginator.Items }}
+{{ template "entry" . }}
+{{- end }}
+</ul>
+{{ template "pager" . }}
+<p class="muted">Browse by <a href="{{ $url.Relative "/tags/" }}">topic</a> or by <a href="{{ $url.Relative "/archive/" }}">date</a>.</p>
